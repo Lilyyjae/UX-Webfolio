@@ -1,0 +1,101 @@
+:root {
+  --paper: #f6f3ec;
+  --paper-deep: #ece7dc;
+  --ink: #151412;
+  --ink-soft: #57534c;
+  --rule: rgba(21, 20, 18, 0.16);
+  --accent: #e3241b; /* overridden at runtime from config/eyeChart.ts */
+
+  /* Noto Sans KR covers Hangul (KR language mode). */
+  --font-sans: 'Schibsted Grotesk', 'Noto Sans KR', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Noto Sans KR', ui-monospace, Menlo, monospace;
+
+  --gutter: clamp(16px, 3.2vw, 48px);
+  --header-h: 64px;
+  --max-w: 1600px;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 8px);
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: 8px;
+  z-index: 100;
+  padding: 8px 14px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-160%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+  outline-color: var(--accent);
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Korean reads better with a little more line height and no tight tracking. */
+:lang(ko) {
+  word-break: keep-all;
+}

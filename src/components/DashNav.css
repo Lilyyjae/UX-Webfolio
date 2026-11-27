@@ -1,0 +1,145 @@
+/* Frosted-glass segmented switch. */
+
+.dash-bar {
+  --nav-gap: clamp(14px, 1.4vw, 22px);
+  position: fixed;
+  left: var(--nav-gap);
+  bottom: var(--nav-gap);
+  z-index: 60;
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.dash-nav {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+}
+
+.dash-nav .dash-nav__list {
+  flex: 1 1 auto;
+}
+
+/* KR / EN: compact segments. */
+.lang-toggle {
+  flex: 0 0 auto;
+  display: flex;
+}
+
+.lang-toggle .dash-nav__link {
+  min-width: 0;
+  padding-inline: clamp(12px, 1vw, 16px);
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: clamp(14px, 1.1vw, 17px);
+  cursor: pointer;
+}
+
+.dash-nav__list {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 5px;
+  list-style: none;
+  border-radius: 999px;
+  /* Glass: translucent tint + blur of whatever sits behind. */
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.18));
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 12px 32px rgba(21, 20, 18, 0.14),
+    0 2px 6px rgba(21, 20, 18, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(21, 20, 18, 0.06);
+}
+
+/* Fallback where backdrop blur isn't supported: a more opaque pane. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .dash-nav__list {
+    background: rgba(246, 243, 236, 0.94);
+  }
+}
+
+.dash-nav__list > li {
+  flex: 1 1 0;
+  display: flex;
+}
+
+/* Two equal halves, labels centred in each. */
+.dash-nav__link {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 128px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  color: rgba(21, 20, 18, 0.5);
+  font-size: clamp(16px, 1.35vw, 20px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.dash-nav__link:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.dash-nav__link[aria-current='page'],
+.dash-nav__link[aria-pressed='true'] {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 4px 12px rgba(21, 20, 18, 0.1),
+    0 1px 2px rgba(21, 20, 18, 0.08),
+    inset 0 1px 0 #fff;
+}
+
+.dash-nav__link:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Phones: centred at the bottom. */
+@media (max-width: 699px) {
+  .dash-bar {
+    left: 50%;
+    transform: translateX(-50%);
+    gap: 6px;
+  }
+
+  .dash-nav .dash-nav__link {
+    min-width: 96px;
+    padding: 11px 14px;
+  }
+}
+
+/*
+ * Desktop: same width and spot as on the Dashboard, where the toggle spans
+ * the first board column (29.5 of 93 fr; 5 gaps = 2 edge + 3 column gaps).
+ */
+@media (min-width: 1100px) {
+  .dash-bar {
+    --g: clamp(12px, 1.15vw, 20px);
+    --board-w: min(100vw, 1880px);
+    left: calc((100vw - var(--board-w)) / 2 + var(--g));
+    bottom: var(--g);
+    width: calc((var(--board-w) - 5 * var(--g)) * 29.5 / 93);
+  }
+
+  /* Case-study pages: KR / EN only, at its natural width. */
+  .dash-bar--solo {
+    width: auto;
+  }
+}

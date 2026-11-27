@@ -1,0 +1,107 @@
+.contact-card {
+  --card-ink: #f3f0e8;
+  --card-soft: rgba(243, 240, 232, 0.58);
+  --card-rule: rgba(243, 240, 232, 0.16);
+
+  padding: 18px 20px 8px;
+  border-radius: 12px;
+  background: #2a2926;
+  color: var(--card-ink);
+}
+
+.contact-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--card-rule);
+}
+
+.contact-card__title {
+  margin: 0;
+  color: var(--card-soft);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.contact-card__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: rgba(243, 240, 232, 0.1);
+  color: var(--card-ink);
+  transition: background-color 200ms ease;
+}
+
+.contact-card__icon:hover {
+  background: var(--accent);
+}
+
+.contact-card__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-card__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 54px;
+}
+
+.contact-card__row + .contact-card__row {
+  border-top: 1px solid var(--card-rule);
+}
+
+.contact-card__label {
+  color: var(--card-soft);
+  font-size: 16px;
+}
+
+.contact-card__action {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 6px 2px;
+  font-size: 17px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.contact-card__action span {
+  display: inline-block;
+  color: var(--accent);
+  transition: transform 200ms ease;
+}
+
+a.contact-card__action:hover span,
+a.contact-card__action:focus-visible span {
+  transform: translateX(3px);
+}
+
+a.contact-card__action[download]:hover span,
+a.contact-card__action[download]:focus-visible span {
+  transform: translateY(2px);
+}
+
+a.contact-card__action:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+.contact-card :focus-visible {
+  outline-color: var(--card-ink);
+}
+
+.contact-card__action.is-unavailable {
+  color: var(--card-soft);
+  font-weight: 400;
+  font-size: 15px;
+}

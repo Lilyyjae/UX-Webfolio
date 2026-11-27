@@ -1,0 +1,307 @@
+/* Projects page — "Selected work(s)" bento layout. */
+
+.works {
+  padding-block: 0 clamp(48px, 6vw, 96px);
+}
+
+.works__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+/* Big, light heading like the reference. */
+.works__title {
+  margin: 0;
+  color: #cfccc4;
+  font-size: clamp(40px, 4.6vw, 76px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.works__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.works__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(21, 20, 18, 0.05);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.works__chip:hover {
+  background: rgba(21, 20, 18, 0.09);
+  color: var(--ink);
+}
+
+.works__chip[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.works__chip-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  color: rgba(21, 20, 18, 0.45);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.works__chip[aria-pressed='true'] .works__chip-count {
+  background: #fff;
+  color: var(--ink);
+}
+
+/* Grid */
+.works__grid {
+  display: grid;
+  gap: clamp(20px, 2vw, 28px) clamp(8px, 0.7vw, 12px);
+  margin: clamp(20px, 2.4vw, 36px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.works__item {
+  display: flex;
+  min-width: 0;
+}
+
+@media (min-width: 700px) {
+  .works__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .works__grid--bento .works__item--1 {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Desktop bento: 2.5fr | 1fr | 1fr — large left (close to 16:9 so its cover fills without losing much), two stacked, tall right. */
+@media (min-width: 1024px) {
+  .works__grid--bento {
+    grid-template-columns: 2.5fr 1fr 1fr;
+  }
+
+  .works__grid--bento .works__item--1 {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .works__grid--bento .works__item--2 {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .works__grid--bento .works__item--3 {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .works__grid--bento .works__item--4 {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+
+  /* Five projects: 4 and 5 stack in the right column. */
+  .works__grid--bento-5 .works__item--4 {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .works__grid--bento-5 .works__item--5 {
+    grid-column: 3;
+    grid-row: 2;
+  }
+
+  /* Spanning cards stretch their media to the full two-row height. */
+  .works__grid--bento .works__item--1 .work-card__media,
+  .works__grid--bento-4 .works__item--4 .work-card__media {
+    flex: 1 1 auto;
+    aspect-ratio: auto;
+    min-height: 360px;
+  }
+}
+
+/* Card */
+.work-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-decoration: none;
+}
+
+.work-card__media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgba(21, 20, 18, 0.06);
+}
+
+/* Cover sits on the tinted surface like an object, uncropped. */
+.work-card__media img {
+  width: 86%;
+  height: auto;
+  max-height: 86%;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 18px 40px rgba(21, 20, 18, 0.18), 0 2px 6px rgba(21, 20, 18, 0.08);
+  transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.work-card:hover .work-card__media img,
+.work-card:focus-visible .work-card__media img {
+  transform: scale(1.03);
+}
+
+.work-card__more,
+.work-card__badge {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* "View more" glass pill appears on hover / focus. */
+.work-card__more {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.work-card:hover .work-card__more,
+.work-card:focus-visible .work-card__more {
+  opacity: 1;
+  transform: none;
+}
+
+/* Full-width artwork on a matching background (no frame). */
+.work-card__media.is-bleed img {
+  width: 100%;
+  max-height: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Artwork fills the card edge to edge, cropped. */
+.work-card__media.is-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Below the bento breakpoint, full-bleed covers keep their own shape (no crop). */
+@media (max-width: 1023px) {
+  .work-card__media.is-cover {
+    aspect-ratio: var(--ar, 4 / 3);
+  }
+}
+
+/* Coming soon card */
+.work-card__badge {
+  top: 14px;
+  bottom: auto;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+}
+
+.work-card__soon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  /* a sprinkle of stars */
+  background:
+    radial-gradient(1.5px 1.5px at 18% 24%, rgba(255, 255, 255, 0.8), transparent 60%),
+    radial-gradient(1px 1px at 72% 18%, rgba(255, 255, 255, 0.7), transparent 60%),
+    radial-gradient(1.5px 1.5px at 84% 62%, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(1px 1px at 30% 78%, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(1px 1px at 55% 45%, rgba(255, 255, 255, 0.5), transparent 60%),
+    radial-gradient(1.5px 1.5px at 12% 88%, rgba(255, 255, 255, 0.5), transparent 60%);
+}
+
+.work-card__soon-title {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(26px, 2.4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+
+.work-card.is-soon {
+  cursor: default;
+}
+
+/* Caption: title left, context / categories right */
+.work-card__caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 4px 0;
+}
+
+.work-card__title {
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.work-card__meta {
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  text-align: right;
+}
+
+.work-card:focus-visible {
+  outline: none;
+}
+
+.work-card:focus-visible .work-card__media {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-card__media img,
+  .work-card__more {
+    transition: none;
+  }
+}

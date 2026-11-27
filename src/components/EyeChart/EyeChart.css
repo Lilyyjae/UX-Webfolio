@@ -1,0 +1,127 @@
+.eye-chart {
+  --frame-pad-x: clamp(14px, 4.5cqmin, 40px);
+  --frame-pad-y: clamp(16px, 5.5cqmin, 52px);
+  --gutter: max(34px, 8cqmin);
+
+  position: relative;
+  container-type: size;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (min-width: 600px) {
+  .eye-chart {
+    aspect-ratio: 6 / 5;
+  }
+}
+
+/* Desktop: fill the column, height capped so projects peek above the fold. */
+@media (min-width: 1024px) {
+  .eye-chart {
+    aspect-ratio: auto;
+    height: clamp(440px, calc(100svh - var(--header-h) - 150px), 860px);
+  }
+}
+
+.eye-chart__rows {
+  position: absolute;
+  inset: var(--frame-pad-y) var(--frame-pad-x);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.eye-chart__row {
+  display: grid;
+  grid-template-columns: var(--gutter) 1fr;
+  align-items: center;
+  font-size: calc(var(--size) * 1cqmin);
+}
+
+.eye-chart__marker {
+  font-family: var(--font-mono);
+  font-size: max(7px, 1.25cqmin);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  opacity: 0.7;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.eye-chart__marker::after {
+  content: '';
+  flex: 0 0 auto;
+  width: max(4px, 1cqmin);
+  height: 1px;
+  background: currentColor;
+}
+
+.eye-chart__track {
+  position: relative;
+  display: block;
+  height: 1em;
+}
+
+.eye-chart__glyph {
+  position: absolute;
+  top: 0;
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+  transform: translateX(-50%);
+  transition: color var(--color-ms, 220ms) ease-out;
+}
+
+.eye-chart__glyph.is-lit {
+  color: var(--accent);
+}
+
+/* Laser dot */
+.eye-chart__dot {
+  /* Scales with the chart so it never swallows the small final E on phones. */
+  --d: clamp(4px, 1.1cqmin, var(--dot-size, 9px));
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--d);
+  height: var(--d);
+  margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #fff3ef 0 22%, var(--accent) 48%);
+  box-shadow: 0 0 calc(var(--d) * 1.1) calc(var(--d) * 0.25) color-mix(in srgb, var(--accent) 50%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eye-chart__dot {
+    display: none;
+  }
+  .eye-chart__glyph {
+    transition: none;
+  }
+}
+
+/* Compact module: square at every width; markers kept but narrower. */
+.eye-chart.eye-chart--compact {
+  --frame-pad-x: 7cqmin;
+  --frame-pad-y: 8cqmin;
+  --gutter: 15cqmin;
+  aspect-ratio: 1;
+  height: auto;
+}
+
+.eye-chart--compact .eye-chart__marker {
+  font-size: max(5px, 2.6cqmin);
+}

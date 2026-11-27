@@ -1,0 +1,22 @@
+# Dependencies and build output (recreated by `npm install` / `npm run build`)
+node_modules
+dist
+tsconfig.tsbuildinfo
+
+# macOS / editor files
+.DS_Store
+.claude
+
+# Raw working files kept next to the project but not part of the site.
+# (Everything the site uses lives in /public.)
+/*.MP4
+/*.mp4
+/*.mov
+/*.MOV
+/*.png
+/*.PNG
+/*.jpg
+/*.JPG
+
+# Upload package made for GitHub's web uploader
+/claude-folio-for-github.zip

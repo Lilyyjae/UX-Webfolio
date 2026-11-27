@@ -1,0 +1,129 @@
+.trail {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #4b5a3f;
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(21, 20, 18, 0.12);
+}
+
+/* The map itself is the scrub surface. */
+.trail__map {
+  position: absolute;
+  inset: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  outline: none;
+}
+
+.trail__map:focus-visible {
+  box-shadow: inset 0 0 0 2px #fff;
+  border-radius: 16px;
+}
+
+.trail__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Route progress along the bottom edge */
+.trail__track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.trail__track span {
+  display: block;
+  height: 100%;
+  background: #4ea1ff;
+  transform-origin: left;
+}
+
+.trail__top {
+  position: absolute;
+  top: clamp(10px, 1.1vw, 16px);
+  left: clamp(14px, 1.3vw, 20px);
+  right: clamp(12px, 1.2vw, 18px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.trail__label {
+  font-size: clamp(10px, 0.8vw, 13px);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+}
+
+.trail__hint {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(20, 20, 18, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: clamp(10px, 0.75vw, 12px);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: opacity 400ms ease;
+}
+
+.trail__hint.is-hidden {
+  opacity: 0;
+}
+
+/* Stats, styled after the AllTrails recap overlay */
+.trail__stats {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 11px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  padding: clamp(8px, 0.9vw, 14px) clamp(10px, 1vw, 16px);
+  border-radius: 13px;
+  background: linear-gradient(180deg, rgba(30, 34, 26, 0.38), rgba(20, 22, 18, 0.6));
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+
+.trail__stat {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.trail__stat dd {
+  margin: 0;
+  font-size: clamp(18px, 1.75vw, 28px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.trail__unit {
+  margin-left: 3px;
+  font-size: 0.5em;
+  font-weight: 500;
+}
+
+.trail__stat dt {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: clamp(10px, 0.78vw, 12px);
+}

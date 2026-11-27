@@ -1,0 +1,301 @@
+/*
+ * Dashboard bento grid. Desktop proportions follow the reference board:
+ *   columns ≈ 29.5 : 16 : 20 : 27.5   (contact/name · globe · chart · about)
+ *   rows    ≈ 30 : 46 : 24            (top cards · scope · photo)
+ */
+
+.board {
+  --gap: clamp(12px, 1.15vw, 20px);
+  --nav-h: 64px;
+
+  display: grid;
+  gap: var(--gap);
+  max-width: 1880px;
+  margin-inline: auto;
+  padding: var(--gap) var(--gap) calc(var(--nav-h) + var(--gap) * 2);
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    'name    name'
+    'contact contact'
+    'globe   chart'
+    'scope   scope'
+    'about   about'
+    'photo   photo';
+}
+
+.board__contact { grid-area: contact; }
+.board__side    { grid-area: name; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.board__globe   { grid-area: globe; }
+.board__chart   { grid-area: chart; }
+.board__scope   { grid-area: scope; }
+.board__about   { grid-area: about; }
+.board__photo   { grid-area: photo; }
+
+.board__cell {
+  min-width: 0;
+  min-height: 0;
+  border-radius: 12px;
+}
+
+/* Contact fills its cell; rows sit at the bottom like the reference. */
+.board__contact .contact-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+/* Name card */
+.board__name {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 300px;
+  padding: clamp(18px, 1.6vw, 26px);
+  border: 1px solid var(--ink);
+}
+
+.board__title {
+  margin: 0;
+  font-weight: 900;
+  font-size: clamp(60px, 6.4vw, 124px);
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+}
+
+.board__role {
+  margin: clamp(14px, 1.4vw, 22px) 0 0;
+  font-size: clamp(20px, 1.7vw, 28px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.board__summary {
+  max-width: 36ch;
+  margin: clamp(10px, 1.2vw, 20px) 0 0;
+  color: var(--ink-soft);
+  font-size: clamp(14px, 1vw, 17px);
+  line-height: 1.6;
+}
+
+/* Globe card */
+.board__globe {
+  aspect-ratio: 1;
+  background: #f2f1ee;
+  overflow: hidden;
+}
+
+/* Eye-chart card: outer card + the chart's own thin inner frame. */
+.board__chart {
+  display: flex;
+  aspect-ratio: 1;
+  padding: clamp(10px, 1vw, 18px);
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+
+.board__chart .eye-chart.eye-chart--compact {
+  aspect-ratio: auto;
+  height: 100%;
+  border-color: var(--rule);
+}
+
+/* Eye-exam view */
+.board__scope {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  background: #000;
+}
+
+/* About column */
+.board__about {
+  min-width: 0;
+  padding-top: 8px;
+}
+
+.board__intro {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.2vw, 20px);
+  margin-bottom: clamp(18px, 2.4vw, 44px);
+}
+
+.board__robot {
+  flex: 0 0 auto;
+  width: clamp(52px, 4.8vw, 84px);
+}
+
+.board__about-title {
+  margin: 0;
+  font-size: clamp(19px, 1.5vw, 28px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.board__tags {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font: 500 12px/1.2 var(--font-mono);
+  color: var(--ink-soft);
+}
+
+.board__photo {
+  min-width: 0;
+  aspect-ratio: 16 / 10;
+}
+
+/* Tablet: two columns, name beside contact. */
+@media (min-width: 700px) {
+  .board {
+    grid-template-areas:
+      'name    contact'
+      'globe   chart'
+      'scope   scope'
+      'about   about'
+      'photo   photo';
+  }
+
+  .board__photo {
+    aspect-ratio: 21 / 9;
+  }
+}
+
+/* Desktop: the full one-screen board. */
+@media (min-width: 1100px) {
+  .board {
+    min-height: 100svh;
+    padding-bottom: var(--gap);
+    grid-template-columns: 29.5fr 16fr 20fr 27.5fr;
+    grid-template-rows: 30fr 46fr 24fr;
+    grid-template-areas:
+      'contact globe chart about'
+      'name    scope scope about'
+      'name    scope scope photo';
+  }
+
+  .board__globe,
+  .board__chart,
+  .board__scope,
+  .board__photo {
+    aspect-ratio: auto;
+  }
+
+  /* Name card fills the column; the nav sits under it, in the layout. */
+  .board__side {
+    gap: var(--gap);
+  }
+
+  .board__name {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .board__side .dash-bar {
+    position: static;
+    transform: none;
+    width: auto;
+  }
+
+  .board__about {
+    display: flex;
+    flex-direction: column;
+    padding-top: clamp(24px, 3.4vw, 56px);
+    padding-right: 8px;
+  }
+
+  .board__tags {
+    margin-top: auto;
+  }
+}
+
+/* Desktop: keep the three-row contact card inside its 30% slot. */
+@media (min-width: 1100px) {
+  .board__contact .contact-card {
+    padding-block: 14px 4px;
+  }
+
+  .board__contact .contact-card__head {
+    padding-bottom: 10px;
+  }
+
+  .board__contact .contact-card__row {
+    min-height: clamp(36px, 4.6vh, 50px);
+  }
+
+  .board__contact .contact-card__label,
+  .board__contact .contact-card__action {
+    font-size: clamp(14px, 1.05vw, 17px);
+  }
+}
+
+/* Small phones: keep the full LinkedIn address on one line. */
+@media (max-width: 420px) {
+  .contact-card__label,
+  .contact-card__action {
+    font-size: 14.5px;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Glass cards — every card shares the toggle's glass border, the same
+ * radius and shadow, and sits on the same --gap grid spacing.
+ * ------------------------------------------------------------------ */
+.board {
+  --card-radius: 18px;
+  --glass-border: 1px solid rgba(255, 255, 255, 0.7);
+  --glass-fill: linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.22));
+  --glass-shadow:
+    0 12px 32px rgba(21, 20, 18, 0.08),
+    0 2px 6px rgba(21, 20, 18, 0.05),
+    0 0 0 0.5px rgba(21, 20, 18, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(21, 20, 18, 0.06);
+}
+
+.board__contact,
+.board__name,
+.board__globe,
+.board__chart,
+.board__scope,
+.board__about,
+.board__photo {
+  position: relative;
+  overflow: hidden;
+  border: var(--glass-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Light cards: frosted fill. Dark cards keep their own fill under the glass rim. */
+.board__name,
+.board__globe,
+.board__chart,
+.board__about {
+  background: var(--glass-fill);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+}
+
+/* Inner components fill their glass cell edge to edge. */
+.board__contact .contact-card,
+.board__photo .trail {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.board__chart .eye-chart.eye-chart--compact {
+  background: transparent;
+}
+
+/* Year / journey column is now a card too. */
+.board__about {
+  padding: clamp(16px, 1.6vw, 24px);
+}
+
+.board__about .timeline__head {
+  border-top-color: var(--rule);
+}

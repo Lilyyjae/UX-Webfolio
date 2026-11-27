@@ -1,0 +1,83 @@
+.blob-bot {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 4px 10px rgba(21, 20, 18, 0.18));
+}
+
+/* All animated parts scale around their own centre. */
+.blob-bot__eye-wrap,
+.blob-bot__eye,
+.blob-bot__heart-wrap,
+.blob-bot__heart {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/*
+ * One 7s cycle:
+ *   0–38%   eyes open, two stepped "robot" blinks (shutter snaps shut/open)
+ *   38–45%  eyes shrink away, orange hearts pop in
+ *   45–85%  hearts beat: lub-dub, lub-dub
+ *   85–93%  hearts out, eyes back
+ */
+.blob-bot__eye {
+  animation: blob-blink 7s infinite;
+  animation-timing-function: steps(3, jump-none);
+}
+
+.blob-bot__eye-wrap {
+  animation: blob-eyes 7s ease-in-out infinite;
+}
+
+.blob-bot__heart-wrap {
+  scale: 0;
+  animation: blob-hearts 7s cubic-bezier(0.3, 1.6, 0.5, 1) infinite;
+}
+
+.blob-bot__heart {
+  animation: blob-beat 7s ease-out infinite;
+}
+
+/* Note: the eye's rotate() lives in its SVG attribute; scaleY here composes on top. */
+@keyframes blob-blink {
+  0%, 12% { scale: 1 1; }
+  14% { scale: 1 0.08; }
+  16% { scale: 1 1; }
+  26% { scale: 1 1; }
+  28% { scale: 1 0.08; }
+  30%, 100% { scale: 1 1; }
+}
+
+@keyframes blob-eyes {
+  0%, 38% { scale: 1; opacity: 1; }
+  42%, 87% { scale: 0; opacity: 0; }
+  92%, 100% { scale: 1; opacity: 1; }
+}
+
+@keyframes blob-hearts {
+  0%, 39% { scale: 0; }
+  45%, 84% { scale: 1; }
+  88%, 100% { scale: 0; }
+}
+
+@keyframes blob-beat {
+  0%, 46% { scale: 1; }
+  50% { scale: 1.28; }
+  54% { scale: 1; }
+  58% { scale: 1.16; }
+  63% { scale: 1; }
+  68% { scale: 1.28; }
+  72% { scale: 1; }
+  76% { scale: 1.16; }
+  81%, 100% { scale: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob-bot__eye,
+  .blob-bot__eye-wrap,
+  .blob-bot__heart-wrap,
+  .blob-bot__heart {
+    animation: none;
+  }
+}

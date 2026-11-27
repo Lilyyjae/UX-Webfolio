@@ -1,0 +1,10 @@
+/* Absolutely filled so the clip's portrait size never stretches its grid row. */
+.showreel-clip {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}

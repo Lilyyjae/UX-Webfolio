@@ -1,0 +1,61 @@
+.hero-name {
+  position: relative;
+}
+
+/* Real, accessible text — always laid out, transparent until typing ends. */
+.hero-name__text.is-pending {
+  color: transparent;
+}
+
+.hero-name__layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hero-name__rest {
+  color: transparent;
+}
+
+.hero-name__glue {
+  white-space: nowrap;
+}
+
+/* Thin red caret, styled like the eye chart's laser dot. */
+.hero-name__caret {
+  position: relative;
+  display: inline-block;
+  width: 0;
+  height: 0.72em; /* ≈ cap height; bottom sits on the baseline */
+  vertical-align: baseline;
+}
+
+.hero-name__caret::before {
+  content: '';
+  position: absolute;
+  left: 0.025em;
+  bottom: -0.02em;
+  width: max(2px, 0.028em);
+  height: 100%;
+  border-radius: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 6px 1px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* Solid while typing/erasing; blinks while holding or waiting. */
+.hero-name__caret.is-blink {
+  animation: hero-caret-blink 1s steps(1, end) infinite;
+}
+
+@keyframes hero-caret-blink {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
+  }
+}

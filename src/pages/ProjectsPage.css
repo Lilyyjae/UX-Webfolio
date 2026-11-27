@@ -1,0 +1,8 @@
+.projects-page {
+  padding-top: clamp(20px, 2.6vw, 40px);
+}
+
+/* Keep the footer clear of the floating nav. */
+.projects-page + footer {
+  padding-bottom: 110px !important;
+}

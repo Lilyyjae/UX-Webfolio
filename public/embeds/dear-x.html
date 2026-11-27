@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dear Mom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+  Dear X, — Ejae Kim's Mother's Day letter (p5.js), embedded on the
+  Dear X case-study page. Plays on its own in a loop: the envelope opens,
+  the heart equation draws itself, the letter closes, and it starts again.
+  The first touch, click or key press hands control to the visitor.
+*/
+:root{color-scheme:light;--bg:#f6f4f2;--paper:#ffffff;--ink:#2b2226;--rose:#c8325f;--pink:#f2a7bd;--choc:#4a2a22;--grid:#e6e2df}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow:hidden;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+#rain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* Envelope stage */
+.stage{position:fixed;inset:0;display:grid;place-items:center;padding:24px}
+.env,.again{touch-action:manipulation}
+.env{appearance:none;border:0;background:none;padding:0;cursor:pointer;display:grid;justify-items:center;gap:22px;color:inherit;
+  -webkit-tap-highlight-color:transparent;transition:transform .6s cubic-bezier(.5,-0.3,.5,1),opacity .5s}
+.env:focus-visible{outline:3px solid var(--rose);outline-offset:12px;border-radius:12px}
+.box{position:relative;width:min(80vw,330px);aspect-ratio:1.5/1;perspective:900px;filter:drop-shadow(0 18px 24px rgba(160,40,80,.22));animation:float 3s ease-in-out infinite}
+.box>*{position:absolute;left:0;right:0}
+.back{inset:0;background:#e88ba5;border-radius:6px}
+.paper{left:7%;right:7%;top:6%;height:88%;background:#fffafb;border-radius:4px;z-index:2;
+  background-image:linear-gradient(#f3e4e8 1px,transparent 1px),linear-gradient(90deg,#f3e4e8 1px,transparent 1px);background-size:12px 12px;
+  box-shadow:0 1px 3px rgba(0,0,0,.08);padding:12px 14px;text-align:left;font:600 15px/1.2 Inter,sans-serif;color:var(--rose);
+  transition:transform .7s cubic-bezier(.2,1.2,.4,1)}
+.paper svg{position:absolute;right:12px;top:10px;width:30px;opacity:.85}
+.front{inset:0;z-index:3;border-radius:6px;background:linear-gradient(#f6b3c5,#f1a2b8);
+  clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
+.front::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,rgba(160,40,80,.12) 50%,transparent 50.6%),linear-gradient(to top left,transparent 49.6%,rgba(160,40,80,.12) 50%,transparent 50.6%)}
+.emb{position:absolute;left:0;right:0;bottom:11%;text-align:center;font:500 15px/1 Inter,sans-serif;letter-spacing:.02em;color:#d45e80;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+.flap{top:0;height:58%;z-index:4;transform-origin:50% 0;transition:transform .6s cubic-bezier(.45,0,.3,1)}
+.flap i{position:absolute;inset:0;background:linear-gradient(#f8c0cf,#f3a9bd);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:6px 6px 0 0}
+.flap i::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.25),transparent 60%)}
+.seal{position:absolute;left:50%;top:58%;width:52px;z-index:5;transform:translate(-50%,-62%);transition:transform .4s cubic-bezier(.3,0,.6,1),opacity .35s}
+.seal svg{display:block;width:100%;filter:drop-shadow(0 3px 3px rgba(107,18,48,.35))}
+.hint{font:600 18px/1.2 Inter,sans-serif;color:var(--rose);letter-spacing:-.01em}
+.hint small{display:block;font:400 13px Inter,sans-serif;color:#8a7a80;margin-top:4px;text-align:center}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.s1 .box{animation:none}
+.s1 .seal{transform:translate(-50%,-62%) scale(1.3) rotate(12deg);opacity:0}
+.s2 .flap{transform:rotateX(180deg)}
+.s2b .flap{z-index:1}
+.s3 .paper{transform:translateY(-50%)}
+.s1 .hint{opacity:0;transition:opacity .3s}
+.gone{transform:translateY(30vh) scale(.7);opacity:0;pointer-events:none}
+
+/* Letter */
+.letter{position:fixed;left:50%;top:50%;width:min(92vw,440px);max-height:94vh;overflow:auto;background:var(--paper);border-radius:22px;
+  box-shadow:0 30px 60px -20px rgba(74,42,34,.35),0 0 0 1px rgba(0,0,0,.04);
+  transform:translate(-50%,60vh) scale(.4) rotate(-8deg);opacity:0;pointer-events:none;
+  transition:transform .9s cubic-bezier(.2,1.5,.4,1),opacity .3s}
+.letter.show{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1;pointer-events:auto}
+.fig{position:relative;aspect-ratio:1/1;border-radius:22px 22px 0 0;overflow:hidden;background:#f0f0f0}
+.fig canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.eq{margin:0;padding:10px 26px 0;font:400 13px/1.4 Inter,sans-serif;color:#8a7a80}
+.body{padding:22px 26px 24px}
+.body h1{font:600 32px/1.1 Inter,sans-serif;letter-spacing:-.02em;margin:0 0 14px;color:var(--rose)}
+.body p{font:400 16px/1.6 Inter,sans-serif;margin:0 0 12px;text-wrap:pretty}
+.body p:last-of-type{font-weight:500;color:var(--rose)}
+.row{display:flex;justify-content:flex-end;margin-top:14px}
+.again{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--pink);background:#fff;color:var(--rose);font:500 14px Inter,sans-serif;cursor:pointer}
+.again:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.p{opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}
+.show .p{opacity:1;transform:none}
+.show .p:nth-child(1){transition-delay:.6s}.show .p:nth-child(2){transition-delay:.9s}.show .p:nth-child(3){transition-delay:1.2s}.show .p:nth-child(4){transition-delay:1.5s}.show .p:nth-child(5){transition-delay:1.9s}
+
+/* Wide frames: heart on the left, letter text on the right, so it all fits without scrolling. */
+@media (min-width:720px){
+  .letter{width:min(90vw,860px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto;overflow:hidden}
+  .fig{grid-column:1;grid-row:1;border-radius:22px 0 0 0}
+  .eq{grid-column:1;grid-row:2;padding:10px 22px 16px}
+  .body{grid-column:2;grid-row:1 / span 2;align-self:center;padding:28px 34px}
+  .body h1{font-size:30px}
+  .body p{font-size:15px}
+}
+@media (min-width:720px) and (max-height:560px){
+  .letter{width:min(90vw,700px)}
+  .body{padding:20px 26px}
+  .body h1{font-size:24px;margin-bottom:10px}
+  .body p{font-size:13px;line-height:1.5;margin-bottom:8px}
+  .row{margin-top:6px}
+}
+@media(prefers-reduced-motion:reduce){.box{animation:none}.flap,.paper,.seal{transition:none}.letter,.p,.env{transition:opacity .3s}}
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+
+<div class="stage">
+  <button class="env" id="env" aria-label="Open the letter for Mom">
+    <span class="box" aria-hidden="true">
+      <span class="back"></span>
+      <span class="paper">Dear Mom,<svg viewBox="0 0 24 22"><path d="M12 20.5C5 15.3 1.5 11.6 1.5 7.4 1.5 4.2 4 1.8 7 1.8c2 0 3.8 1.1 5 2.9 1.2-1.8 3-2.9 5-2.9 3 0 5.5 2.4 5.5 5.6 0 4.2-3.5 7.9-10.5 13.1z" fill="#f2a7bd"/></svg></span>
+      <span class="front"><span class="emb">For Mom</span></span>
+      <span class="flap"><i></i></span>
+      <span class="seal"><svg viewBox="70 50 60 62">
+        <defs><radialGradient id="w" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#d94a72"/><stop offset=".6" stop-color="#b3274f"/><stop offset="1" stop-color="#8c1a3c"/></radialGradient></defs>
+        <path d="M128.0 80.0 L129.3 83.9 L128.2 87.6 L125.2 90.5 L122.2 92.8 L120.1 95.5 L118.5 98.5 L116.2 101.2 L113.2 102.9 L110.1 104.5 L107.1 106.6 L103.8 108.8 L100.0 109.3 L96.4 107.5 L93.4 104.7 L90.6 102.7 L87.3 102.0 L83.6 101.4 L80.5 99.5 L78.2 96.7 L76.3 93.7 L74.0 90.8 L72.3 87.4 L72.3 83.6 L74.0 80.0 L75.8 76.8 L76.1 73.6 L75.3 69.8 L75.4 65.8 L77.3 62.6 L80.3 60.3 L83.4 58.3 L86.2 56.1 L89.5 54.6 L93.2 54.4 L96.7 55.2 L100.0 55.3 L103.4 54.0 L107.4 52.5 L111.3 52.8 L114.3 55.3 L116.5 58.5 L118.6 61.4 L121.1 63.8 L123.0 66.7 L123.9 70.1 L124.4 73.5 L125.8 76.6 Z" fill="url(#w)"/>
+        <circle cx="100" cy="80" r="19" fill="none" stroke="#7a1434" stroke-opacity=".45" stroke-width="1.5"/>
+        <circle cx="100" cy="80.8" r="19" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="1"/>
+        <path d="M100 90 c-7-5.5-11.5-9-11.5-13.5 a5.6 5.6 0 0 1 11.5-2.4 a5.6 5.6 0 0 1 11.5 2.4 c0 4.5-4.5 8-11.5 13.5z" fill="#fff" fill-opacity=".22" transform="translate(0 1)"/>
+        <path d="M100 90 c-7-5.5-11.5-9-11.5-13.5 a5.6 5.6 0 0 1 11.5-2.4 a5.6 5.6 0 0 1 11.5 2.4 c0 4.5-4.5 8-11.5 13.5z" fill="#7a1434" fill-opacity=".75"/>
+      </svg></span>
+    </span>
+    <span class="hint">A letter for you<small>Tap to open</small></span>
+  </button>
+</div>
+
+<article class="letter" id="letter" aria-live="polite">
+  <div class="fig" id="sketch"></div>
+  <p class="eq">x = 16 sin³t, &nbsp;y = 13 cos t − 5 cos 2t − 2 cos 3t − cos 4t</p>
+  <div class="body">
+    <h1 class="p">Dear Mom,</h1>
+    <p class="p">You always showed me the beauty of mathematics, even how a heart could be drawn through numbers. Back then, I never understood why you tried so hard to teach me, even bribing me with chocolate.</p>
+    <p class="p">But as I’ve grown older, I’ve come to understand what those moments truly meant. Despite our differences, your love has remained constant, patient, and unconditional.</p>
+    <p class="p">And now, I admire you in ways I never could have imagined as a child.</p>
+    <div class="row p"><button class="again" id="again">Close the letter</button></div>
+  </div>
+</article>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const env = document.getElementById('env');
+const letter = document.getElementById('letter');
+const again = document.getElementById('again');
+const holder = document.getElementById('sketch');
+let open = false;
+
+/* ---------- autoplay loop timing (ms) ---------- */
+const WAIT_CLOSED = 1800;   // envelope floats before opening itself
+const SHOW_LETTER = 11000;  // letter stays open: heart draws, text fades in, short rest
+let auto = null;
+function schedule(fn, ms){ clearTimeout(auto); auto = setTimeout(fn, ms); }
+
+/* ---------- background rain on the envelope screen ---------- */
+const rain = document.getElementById('rain');
+const rctx = rain.getContext('2d');
+let RS = {w:0,h:0};
+function fitRain(){
+  const d = Math.min(window.devicePixelRatio || 1, 2);
+  RS = {w:rain.clientWidth, h:rain.clientHeight};
+  rain.width = RS.w*d; rain.height = RS.h*d; rctx.setTransform(d,0,0,d,0,0);
+}
+const roRain = new ResizeObserver(fitRain); roRain.observe(document.body);
+
+function choc(ctx, x, y, s, rot, a){
+  ctx.save(); ctx.translate(x,y); ctx.rotate(rot); ctx.globalAlpha = a;
+  ctx.fillStyle = '#4a2a22';
+  ctx.beginPath(); ctx.roundRect(-s*.55, s*.15, s*1.1, s*.32, s*.08); ctx.fill();
+  ctx.fillStyle = '#f2a7bd';
+  ctx.beginPath(); ctx.moveTo(-s*.5, s*.18); ctx.lineTo(0, -s*.6); ctx.lineTo(s*.5, s*.18); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function berry(ctx, x, y, s, rot, a){
+  ctx.save(); ctx.translate(x,y); ctx.rotate(rot); ctx.globalAlpha = a;
+  ctx.fillStyle = '#e5484d';
+  ctx.beginPath(); ctx.moveTo(0, s*.7); ctx.bezierCurveTo(-s*.75, s*.2, -s*.6, -s*.45, 0, -s*.4); ctx.bezierCurveTo(s*.6, -s*.45, s*.75, s*.2, 0, s*.7); ctx.fill();
+  ctx.fillStyle = '#3f9d5a';
+  for (let i=-1;i<=1;i++){ ctx.beginPath(); ctx.ellipse(i*s*.2, -s*.45, s*.12, s*.22, i*.6, 0, Math.PI*2); ctx.fill(); }
+  ctx.restore();
+}
+const drops = Array.from({length: reduce ? 0 : 26}, ()=>mk(true));
+function mk(init){
+  return {x:Math.random(), y:init?Math.random():-0.08, v:.00035+Math.random()*.0006, s:9+Math.random()*10,
+    r:Math.random()*6, vr:(Math.random()-.5)*.02, k:Math.random()<.65?'c':'b', a:.35+Math.random()*.4};
+}
+function rainLoop(){
+  rctx.clearRect(0,0,RS.w,RS.h);
+  for (const d of drops){
+    d.y += d.v*16; d.r += d.vr;
+    if (d.y > 1.08) Object.assign(d, mk(false));
+    (d.k==='c' ? choc : berry)(rctx, d.x*RS.w, d.y*RS.h, d.s, d.r, d.a);
+  }
+  requestAnimationFrame(rainLoop);
+}
+requestAnimationFrame(rainLoop);
+
+/* ---------- Ejae's p5.js sketch (1000×1000 space, scaled to the card) ---------- */
+const S = 1000;
+const HOLD = 150;
+
+const sketch = (p) => {
+  let t, path, typed, typeIndex, doneAt, f = 0;
+  const message = "Dear, Mom.";
+  const typeSpeed = 6;
+  let chocolates = [], strawberries = [];
+  let k = 1;
+
+  function reset(){
+    t = 0; path = []; typed = ""; typeIndex = 0; doneAt = -1;
+    f = 0;
+  }
+
+  p.setup = () => {
+    const c = p.createCanvas(holder.clientWidth, holder.clientWidth);
+    c.parent(holder);
+    p.pixelDensity(Math.min(window.devicePixelRatio || 1, 2));
+    p.textFont('Inter'); p.textStyle(p.NORMAL);
+    p.frameRate(60);
+    k = p.width / S;
+
+    for (let i = 0; i < 25; i++) {
+      chocolates.push({ x: p.random(S), y: p.random(-600, 0), speed: p.random(1, 2), size: p.random(20, 35) });
+    }
+    for (let i = 0; i < 20; i++) {
+      strawberries.push({ x: p.random(-S, S), y: p.random(-S, S), speedX: p.random(0.3, 1), speedY: p.random(0.3, 1), size: p.random(25, 45) });
+    }
+    reset();
+    p.noLoop();
+  };
+
+  p.windowResized = () => {
+    const w = holder.clientWidth;
+    if (w && w !== p.width) { p.resizeCanvas(w, w); k = w / S; }
+  };
+
+  p.restart = () => { p.windowResized(); reset(); p.loop(); };
+
+  p.draw = () => {
+    f++;
+    p.scale(k);
+    p.background(240);
+    drawStrawberries();
+    drawGrid();
+    drawChocolates();
+
+    p.translate(S / 2, S / 2);
+    p.stroke(255, 0, 100);
+    p.strokeWeight(2);
+    p.noFill();
+
+    if (t < p.TWO_PI) {
+      const x = 16 * Math.pow(Math.sin(t), 3);
+      const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+      path.push(p.createVector(x * 15, -y * 15));
+      t += reduce ? p.TWO_PI : 0.02;
+    } else if (doneAt < 0) {
+      doneAt = f;
+    }
+
+    p.beginShape();
+    for (const v of path) p.vertex(v.x, v.y);
+    if (doneAt >= 0) p.vertex(path[0].x, path[0].y);
+    p.endShape();
+
+    if (f % typeSpeed === 0 && typeIndex < message.length) {
+      typed += message.charAt(typeIndex);
+      typeIndex++;
+    }
+
+    p.fill(50);
+    p.noStroke();
+    p.textSize(36);
+    p.textAlign(p.CENTER, p.CENTER);
+    p.text(typed, 0, 0);
+
+    if (!reduce && doneAt >= 0 && f - doneAt > HOLD) reset();
+  };
+
+  function drawChocolates() {
+    for (const c of chocolates) {
+      const halfSize = c.size / 2;
+      const heightTop = c.size * 2 / 3;
+      const heightBottom = c.size / 3;
+      p.fill(255, 192, 203);
+      p.noStroke();
+      p.triangle(c.x, c.y, c.x - halfSize, c.y + heightTop, c.x + halfSize, c.y + heightTop);
+      p.fill(120, 72, 36);
+      p.rect(c.x - halfSize, c.y + heightTop, c.size, heightBottom, 3);
+      c.y += c.speed;
+      if (c.y > S + 20) { c.y = p.random(-100, -20); c.x = p.random(S); }
+    }
+  }
+
+  function drawStrawberries() {
+    for (const s of strawberries) {
+      p.push();
+      p.translate(s.x, s.y);
+      p.scale(s.size / 50);
+      p.noStroke();
+      p.fill(255, 80, 100);
+      p.ellipse(0, 0, 50, 60);
+      p.fill(0, 180, 50);
+      for (let i = 0; i < 5; i++) {
+        const a = p.TWO_PI / 5 * i;
+        p.ellipse(Math.cos(a) * 20, Math.sin(a) * 10 - 30, 15, 10);
+      }
+      p.pop();
+      s.x += s.speedX; s.y += s.speedY;
+      if (s.x > S + 50 || s.y > S + 50) { s.x = p.random(-200, -50); s.y = p.random(-200, -50); }
+    }
+  }
+
+  function drawGrid() {
+    p.stroke(200);
+    p.strokeWeight(0.5);
+    for (let x = 0; x <= S; x += 30) p.line(x, 0, x, S);
+    for (let y = 0; y <= S; y += 30) p.line(0, y, S, y);
+    p.stroke(150);
+    p.strokeWeight(1);
+    p.line(S / 2, 0, S / 2, S);
+    p.line(0, S / 2, S, S / 2);
+  }
+};
+
+let heart = null;
+function startHeart(){
+  if (typeof p5 === 'undefined') return;
+  if (!heart) {
+    heart = new p5(sketch);
+    requestAnimationFrame(()=> heart.restart && heart.restart());
+  } else {
+    heart.restart();
+  }
+}
+const roHeart = new ResizeObserver(()=> heart && heart.windowResized());
+roHeart.observe(holder);
+
+/* Autoplay runs until the visitor touches the piece; from then on it waits
+   for their taps (open the envelope, close the letter) and never moves on
+   by itself, so the loop can't snatch the letter away mid-read. */
+let autoplay = !reduce;
+function stopAutoplay(){
+  if (!autoplay) return;
+  autoplay = false;
+  clearTimeout(auto);
+}
+['pointerdown','touchstart','wheel','keydown'].forEach((type)=>
+  addEventListener(type, stopAutoplay, {capture:true, passive:true}));
+
+let steps = [];
+function later(fn, ms){ steps.push(setTimeout(fn, ms)); }
+
+/* viaKeyboard: only keyboard users get focus moved for them. Moving focus on
+   a tap scrolled the letter (and the page around the frame) to the Close
+   button, so the heart and the start of the letter were out of view. */
+function openLetter(viaKeyboard){
+  if (open) return;
+  open = true;
+  clearTimeout(auto);
+  const t = reduce ? [0,0,0,0,0] : [0,280,580,700,1500];
+  later(()=>env.classList.add('s1'), t[0]);
+  later(()=>env.classList.add('s2'), t[1]);
+  later(()=>env.classList.add('s2b'), t[2]);
+  later(()=>env.classList.add('s3'), t[3]);
+  later(()=>{
+    env.classList.add('gone');
+    letter.scrollTop = 0;
+    letter.classList.add('show');
+    startHeart();
+    if (viaKeyboard) again.focus({preventScroll:true});
+    if (autoplay) schedule(()=>closeLetter(false), SHOW_LETTER);
+  }, t[4]);
+}
+function closeLetter(viaKeyboard){
+  steps.forEach(clearTimeout); steps = [];
+  open = false;
+  if (heart) heart.noLoop();
+  letter.classList.remove('show');
+  env.classList.remove('gone','s1','s2','s2b','s3');
+  if (viaKeyboard) env.focus({preventScroll:true});
+  if (autoplay) schedule(()=>openLetter(false), WAIT_CLOSED);
+}
+
+// e.detail is 0 when a button is activated from the keyboard.
+env.addEventListener('click', (e)=>{ stopAutoplay(); openLetter(e.detail === 0); });
+again.addEventListener('click', (e)=>{ stopAutoplay(); closeLetter(e.detail === 0); });
+
+// Start the loop. With reduced motion, simply show the open letter.
+if (reduce) openLetter(false);
+else schedule(()=>openLetter(false), WAIT_CLOSED);
+}
+</script>
+</body>
+</html>

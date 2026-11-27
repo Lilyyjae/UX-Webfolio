@@ -1,0 +1,288 @@
+/* About — timeline layout. Fonts: Schibsted Grotesk (primary), IBM Plex Mono (labels). */
+
+.about {
+  --col-year: minmax(110px, 15.5%);
+  --col-rail: 48px;
+  /* vw-based so head and nested rows resolve to the same width. */
+  --col-focus: clamp(110px, 12.5vw, 190px);
+  --mono-label: 500 12px/1.2 var(--font-mono);
+
+  padding-top: clamp(24px, 3vw, 40px);
+  padding-bottom: clamp(48px, 6vw, 88px);
+}
+
+.about__back {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.about__back:hover {
+  color: var(--accent);
+}
+
+.about__intro {
+  margin-top: clamp(28px, 3.5vw, 44px);
+}
+
+.about__title {
+  margin: 0;
+  max-width: 16em;
+  font-size: clamp(36px, 4.8vw, 64px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.about__sub {
+  margin: clamp(14px, 1.6vw, 22px) 0 0;
+  color: var(--ink-soft);
+  font-size: clamp(18px, 1.9vw, 26px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Table head + rows share one column template. */
+.journey {
+  margin-top: clamp(36px, 4.4vw, 56px);
+  border-top: 1px solid var(--rule);
+}
+
+.journey__head,
+.journey__year {
+  display: grid;
+  grid-template-columns: var(--col-year) var(--col-rail) 1fr;
+}
+
+.journey__head {
+  grid-template-columns: var(--col-year) var(--col-rail) 1fr var(--col-focus);
+  padding: 30px 0 22px;
+  font: var(--mono-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.journey__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journey__date {
+  margin: 0;
+  padding-top: 22px;
+  font-size: clamp(34px, 3.4vw, 46px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Continuous vertical rail, centered in its column. */
+.journey__rail {
+  position: relative;
+}
+
+.journey__rail::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--rule);
+}
+
+.journey__year:first-child .journey__rail::before {
+  top: 18px;
+}
+
+.journey__entries {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journey__year + .journey__year .journey__entries {
+  border-top: 1px solid var(--rule);
+}
+
+.journey__entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr var(--col-focus);
+  padding: 22px 0 26px;
+}
+
+.journey__what {
+  padding-right: 16px;
+}
+
+.journey__entry + .journey__entry {
+  padding-top: 0;
+}
+
+/* Dot on the rail, level with the entry title. */
+.journey__entry::before {
+  content: '';
+  position: absolute;
+  top: 34px;
+  left: calc(var(--col-rail) / -2);
+  width: 5px;
+  height: 5px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.journey__entry + .journey__entry::before {
+  top: 12px;
+}
+
+.journey__name {
+  margin: 0;
+  font-size: clamp(20px, 2vw, 27px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.journey__detail {
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+  font-size: clamp(15px, 1.35vw, 18px);
+}
+
+.journey__focus {
+  margin: 0;
+  padding-top: 10px;
+  font: var(--mono-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* Current role in the accent. */
+.journey__year.is-current .journey__date,
+.journey__year.is-current .journey__focus {
+  color: var(--accent);
+}
+
+.journey__year.is-current .journey__entry::before {
+  background: var(--accent);
+  box-shadow: 0 0 6px 1px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* Footer row */
+.about__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: clamp(28px, 4vw, 48px);
+  padding-top: 30px;
+  border-top: 1px solid var(--rule);
+}
+
+.about__tags {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: var(--mono-label);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.about__tags li + li::before {
+  content: '/';
+  margin: 0 0.6em;
+}
+
+.about__linkedin {
+  display: inline-flex;
+  gap: 4px;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.about__linkedin:hover {
+  color: var(--accent);
+}
+
+/* Phones / narrow tablets: rail + content, year above its entries. */
+@media (max-width: 720px) {
+  .about {
+    --col-rail: 28px;
+  }
+
+  .journey__head {
+    display: none;
+  }
+
+  .journey {
+    padding-top: 8px;
+  }
+
+  .journey__year {
+    grid-template-columns: var(--col-rail) 1fr;
+    grid-template-areas:
+      'rail date'
+      'rail entries';
+  }
+
+  .journey__rail {
+    grid-area: rail;
+  }
+
+  .journey__date {
+    grid-area: date;
+    padding-top: 26px;
+    font-size: 30px;
+  }
+
+  .journey__entries {
+    grid-area: entries;
+  }
+
+  .journey__year + .journey__year .journey__entries {
+    border-top: 0;
+  }
+
+  .journey__year + .journey__year {
+    border-top: 1px solid var(--rule);
+    border-image: linear-gradient(to right, transparent var(--col-rail), var(--rule) var(--col-rail)) 1;
+  }
+
+  .journey__year:first-child .journey__rail::before {
+    top: 36px;
+  }
+
+  .journey__entry {
+    grid-template-columns: 1fr;
+    padding: 14px 0 22px;
+  }
+
+  .journey__entry + .journey__entry {
+    padding-top: 0;
+  }
+
+  /* Dot level with the title's first line (20px type, 1.2 line-height). */
+  .journey__entry::before {
+    top: 24px;
+  }
+
+  .journey__entry + .journey__entry::before {
+    top: 10px;
+  }
+
+  .journey__focus {
+    padding-top: 10px;
+  }
+}
