@@ -25,8 +25,13 @@ export type Project = {
    * 'bleed': cover spans the card width with no frame — for artwork whose
    * edges already match `tone` (e.g. black).
    * 'cover': artwork fills the whole card, cropped to fit.
+   * 'contain': the whole artwork shows, centred; `tone` fills the rest.
    */
-  fit?: 'framed' | 'bleed' | 'cover';
+  fit?: 'framed' | 'bleed' | 'cover' | 'contain';
+  /** Which part of a cropped cover stays in view (CSS object-position). */
+  focus?: string;
+  /** Shrinks the artwork inside its card (e.g. 0.9); `tone` shows around it. */
+  zoom?: number;
   comingSoon?: boolean;
 };
 
@@ -47,8 +52,9 @@ export const projects: Project[] = [
     context: 'B2B HR Platform',
     categories: ['Dashboard', 'Web'],
     href: '/work/proteams/',
-    image: { src: '/images/projects/proteams.webp', width: 1920, height: 1080 },
-    tone: 'linear-gradient(160deg, #eaf0fd 0%, #d6e1fb 100%)',
+    image: { src: '/images/projects/proteams-cover.webp', width: 2000, height: 1125 },
+    tone: '#0a0a4a',
+    fit: 'cover',
   },
   {
     slug: 'delli-ai',
@@ -56,8 +62,9 @@ export const projects: Project[] = [
     context: 'DELLI Ltd',
     categories: ['Web'],
     href: '/work/delli-ai/',
-    image: { src: '/images/projects/delli-ai.webp', width: 1920, height: 1080 },
-    tone: 'linear-gradient(160deg, #f7f6df 0%, #ebe9b9 100%)',
+    image: { src: '/images/projects/delli-ai-cover.webp', width: 2000, height: 1435 },
+    tone: '#d9de38',
+    fit: 'cover',
   },
   {
     slug: 'od-universe',
@@ -76,5 +83,17 @@ export const projects: Project[] = [
     image: { src: '/images/projects/dear-x.webp', width: 1500, height: 1037 },
     tone: '#fbe9ee',
     fit: 'cover',
+  },
+  {
+    slug: 'pocket-pod',
+    title: 'Pocket Pod',
+    categories: ['App'],
+    href: '/work/pocket-pod/',
+    image: { src: '/images/projects/pocket-pod.webp', width: 2000, height: 1125 },
+    tone: 'linear-gradient(180deg, #171145 55%, #201959 100%)',
+    fit: 'cover',
+    // The lettering sits left of the artwork's centre; this centres it in the card.
+    focus: '35.6% 50%',
+    zoom: 0.9,
   },
 ];

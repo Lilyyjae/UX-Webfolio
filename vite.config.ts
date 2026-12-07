@@ -16,6 +16,7 @@ export default defineConfig({
         proteams: 'work/proteams/index.html',
         delliAi: 'work/delli-ai/index.html',
         dearX: 'work/dear-x/index.html',
+        pocketPod: 'work/pocket-pod/index.html',
       },
     },
   },

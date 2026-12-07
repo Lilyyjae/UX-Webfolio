@@ -26,6 +26,11 @@ export function ProjectCard({ project, priority = false }: Props) {
           width={image.width}
           height={image.height}
           alt=""
+          style={{
+            ...(project.focus && { objectPosition: project.focus }),
+            ...(project.zoom && { scale: String(project.zoom) }),
+          }}
+          className={project.zoom ? 'is-zoomed' : undefined}
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
         />

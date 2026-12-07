@@ -56,7 +56,13 @@ export function ProjectList({ projects, title }: Props) {
         </div>
 
         <ul
-          className={bento ? `works__grid works__grid--bento works__grid--bento-${shown.length}` : 'works__grid'}
+          className={
+            bento
+              ? `works__grid works__grid--bento works__grid--bento-${shown.length}`
+              : filter === 'All' && shown.length === 6
+                ? 'works__grid works__grid--three'
+                : 'works__grid'
+          }
           aria-live="polite"
         >
           {shown.map((project, i) => (
