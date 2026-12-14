@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Carousel } from '../components/Carousel';
 import { DashNav } from '../components/DashNav';
+import { Longform } from '../components/Longform';
 import { SiteHeader } from '../components/SiteHeader';
 import { SiteFooter } from '../components/SiteFooter';
 import { site } from '../config/site';
@@ -94,6 +95,10 @@ export function CaseStudyPage({ study }: Props) {
               }
             />
           </section>
+        )}
+
+        {study.longform && (
+          <Longform blocks={study.longform} lang={lang} label={`${study.title} ${tr(ui.caseStudy, lang)}`} />
         )}
 
         {total > 0 && (

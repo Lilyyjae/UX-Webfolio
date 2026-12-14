@@ -1,0 +1,327 @@
+/* Long scrolling case study (Feelie): full-bleed bands, one after another. */
+
+.longform {
+  margin-top: clamp(28px, 3.5vw, 44px);
+}
+
+.lf-band {
+  overflow: hidden;
+}
+
+.lf-inner {
+  max-width: 1920px;
+  margin: 0 auto;
+}
+
+.lf-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The cover band gets breathing room above and below. */
+.lf-inner--cover {
+  padding: clamp(32px, 6vw, 96px) clamp(16px, 4vw, 48px);
+}
+
+.lf-inner--cover .lf-img {
+  border-radius: clamp(10px, 1.2vw, 18px);
+}
+
+/* Cover: headline on the left, two app screens floating on the purple. */
+.lf-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  min-height: clamp(520px, 50vw, 860px);
+  padding: clamp(48px, 6vw, 96px) clamp(20px, 5vw, 96px);
+  background: radial-gradient(60% 70% at 70% 55%, rgba(120, 96, 220, 0.28), transparent 70%);
+}
+
+.lf-cover__title {
+  margin: 0;
+  color: #f4f2fb;
+  font-size: clamp(36px, 4.6vw, 80px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.lf-cover__phones {
+  position: relative;
+  height: clamp(460px, 47vw, 820px);
+}
+
+.phone.lf-cover__phone {
+  --w: clamp(180px, 18vw, 330px);
+  position: absolute;
+  /* graphite frame, like the original mockup */
+  background: linear-gradient(135deg, #5a5a62 0%, #1d1d22 35%, #44444b 60%, #141417 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 40px 70px -24px rgba(5, 4, 20, 0.7);
+}
+
+.lf-cover__phone .phone__btn {
+  background: linear-gradient(90deg, #1d1d22, #55555c);
+}
+
+.lf-cover__phone::after {
+  display: none;
+}
+
+.lf-cover__phone--1 {
+  left: 6%;
+  top: 17%;
+  rotate: 10deg;
+  animation: lf-float 7s ease-in-out infinite;
+}
+
+.lf-cover__phone--2 {
+  left: 50%;
+  top: 0;
+  rotate: -6deg;
+  animation: lf-float 7s ease-in-out -3.5s infinite;
+}
+
+@keyframes lf-float {
+  50% {
+    translate: 0 -14px;
+  }
+}
+
+.lf-cover__screen {
+  aspect-ratio: 404 / 878;
+}
+
+.lf-cover__screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 760px) {
+  .lf-cover {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    text-align: left;
+  }
+
+  .lf-cover__phones {
+    height: clamp(360px, 110vw, 520px);
+  }
+
+  .phone.lf-cover__phone {
+    --w: clamp(150px, 40vw, 220px);
+  }
+
+  .lf-cover__phone--1 {
+    left: 2%;
+  }
+
+  .lf-cover__phone--2 {
+    left: 46%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lf-cover__phone {
+    animation: none;
+  }
+}
+
+/* Scroll interaction: each band rises, un-blurs and settles in as it enters. */
+.case[data-motion='on'] .lf-inner[data-reveal] {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(56px) scale(0.985);
+  transition:
+    opacity 900ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 900ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 1100ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.case[data-motion='on'] .lf-inner[data-reveal].is-in {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+/* Reward band: the section's text and faded screens on the left, the live
+   phone on the right. */
+.lf-reward {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+
+.lf-reward__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* fade the right edge into the band so the live phone sits on clean ground */
+  -webkit-mask-image: linear-gradient(to right, #000 72%, transparent);
+  mask-image: linear-gradient(to right, #000 72%, transparent);
+}
+
+.lf-reward__stage {
+  display: grid;
+  place-items: center;
+  padding: clamp(24px, 4vw, 56px) 16px;
+}
+
+.phone.lf-phone {
+  --w: min(300px, 64vw);
+}
+
+.lf-phone__screen {
+  /* the screens' own aspect (290 × 629) */
+  aspect-ratio: 290 / 629;
+  background: #2a2547;
+}
+
+.lf-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 420ms ease;
+}
+
+.lf-frame.is-on {
+  opacity: 1;
+}
+
+/* Lucky draw: the machine breathes while waiting for a tap */
+.lf-frame--1.is-on {
+  animation: lf-breathe 1.3s ease-in-out infinite;
+}
+
+@keyframes lf-breathe {
+  50% {
+    transform: scale(1.012);
+  }
+}
+
+/* Gift: pops in */
+.lf-frame--3.is-on {
+  animation: lf-pop 620ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes lf-pop {
+  from {
+    transform: scale(0.9);
+  }
+}
+
+/* Saved: settles in */
+.lf-frame--4.is-on {
+  animation: lf-settle 520ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes lf-settle {
+  from {
+    transform: translateY(12px);
+  }
+}
+
+/* Tap ripple on the machine */
+.lf-tap {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: 22%;
+  aspect-ratio: 1;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.4);
+  pointer-events: none;
+}
+
+.lf-tap.is-on {
+  animation: lf-tap 900ms ease-out 1500ms both;
+}
+
+@keyframes lf-tap {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.5);
+  }
+}
+
+/* Loading bar, drawn over the screen's static one */
+.lf-loadbar {
+  position: absolute;
+  top: 44.6%;
+  left: 15.2%;
+  width: 69.4%;
+  height: 5.2%;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: #3a3553;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.lf-loadbar.is-on {
+  opacity: 1;
+}
+
+.lf-loadbar > span {
+  display: block;
+  width: 8%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d9d9df, #fff);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.lf-loadbar.is-on > span {
+  animation: lf-load 1400ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes lf-load {
+  to {
+    width: 100%;
+  }
+}
+
+/* Phones and tablets: text/art on top, phone underneath */
+@media (max-width: 760px) {
+  .lf-reward {
+    grid-template-columns: 1fr;
+  }
+
+  .lf-reward__art {
+    -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent);
+    mask-image: linear-gradient(to bottom, #000 78%, transparent);
+  }
+
+  .lf-reward__stage {
+    padding-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lf-frame,
+  .lf-frame.is-on,
+  .lf-tap.is-on,
+  .lf-loadbar.is-on > span {
+    animation: none;
+    transition: none;
+  }
+}

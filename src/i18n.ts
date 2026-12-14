@@ -77,6 +77,7 @@ export const ui = {
   filterProjects: { en: 'Filter projects', ko: '프로젝트 필터' },
   language: { en: 'Language', ko: '언어' },
   slides: { en: 'case study slides', ko: '케이스 스터디 슬라이드' },
+  caseStudy: { en: 'case study', ko: '케이스 스터디' },
   role: { en: 'Role', ko: '역할' },
   platform: { en: 'Platform', ko: '플랫폼' },
   industry: { en: 'Industry', ko: '산업' },

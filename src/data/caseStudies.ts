@@ -36,7 +36,33 @@ export type CaseStudy = {
   /** Other languages that have a full translated slide set on disk. */
   slideTranslations: Lang[];
   slides: Slide[];
+  /**
+   * Long scrolling layout used instead of slides: full-width bands, each
+   * revealed on scroll. A 'reward' band adds the looping reward animation.
+   */
+  longform?: LongBlock[];
   next?: { title: string; href: string };
+};
+
+export type LongBlock = {
+  kind: 'image' | 'reward' | 'cover';
+  src: string;
+  width: number;
+  height: number;
+  /** Band background (matches the image's own edges). */
+  bg: string;
+  alt: T;
+  /** 'cover' only: the headline beside the floating phones. */
+  heading?: string;
+  /** 'cover' only: the two app screens shown in floating phones. */
+  screens?: { src: string; alt: T }[];
+  /** 'reward' only: phone screens shown in order, looping. */
+  frames?: string[];
+  framesAlt?: T;
+  /** Cover style: framed with padding, capped at this width. */
+  maxWidth?: number;
+  /** Shown narrower than the band (0–1), for art exported at another scale. */
+  scale?: number;
 };
 
 const slide = (file: string, en: string, ko: string): Slide => ({
@@ -65,44 +91,156 @@ export const feelie: CaseStudy = {
     { label: 'platform', value: { en: 'iOS app', ko: 'iOS 앱' } },
     { label: 'industry', value: { en: 'Healthcare, Wellness', ko: '헬스케어, 웰니스' } },
   ],
-  slideLang: 'en',
+  slideLang: 'ko',
   slideTranslations: [],
-  slides: [
-    slide(
-      '01-overview.png',
-      'Feelie AI is an emotion journaling app that helps users put their feelings into words and offers daily rewards to encourage regular reflection. Shown with the app icon on an iPhone home screen and its icon variations.',
-      'Feelie AI는 사용자가 감정을 말로 표현하도록 돕고, 꾸준한 기록을 위해 매일 보상을 주는 감정 저널링 앱입니다. iPhone 홈 화면의 앱 아이콘과 아이콘 변형이 함께 보입니다.',
-    ),
-    slide(
-      '02-research.png',
-      'Key finding research: Gen Z stress and journaling drop-off. More than 60% of Gen Z respondents reported significant stress and anxiety (Gen Z 61%, Millennials 53%, Gen X 40%, Boomers 28%; source SocialSphere, Inc.). Retention in mental health apps falls from 100% on day 1 to 3% by day 30 and about 10% after a year, because users lack time, find it takes too much effort, or see little immediate benefit.',
-      '핵심 리서치: Z세대의 스트레스와 저널링 이탈. Z세대 응답자의 60% 이상이 심한 스트레스와 불안을 겪는다고 답했습니다(Z세대 61%, 밀레니얼 53%, X세대 40%, 베이비붐 28%, 출처 SocialSphere). 멘탈 헬스 앱 리텐션은 1일차 100%에서 30일차 3%, 1년 후 약 10%로 떨어지며, 시간 부족과 노력 부담, 즉각적인 효과 부족이 원인입니다.',
-    ),
-    slide(
-      '03-interviews.png',
-      'User interviews on the emotion-archiving experience. Users wanted it to feel warm, like talking to a friend; did not want to spend a lot of time analysing their feelings; wanted help putting unclear emotions into the right words; and wanted the process to be really simple so they could stay consistent.',
-      '사용자 인터뷰: 감정 기록 경험. 사용자들은 친구와 대화하듯 따뜻하길 원했고, 감정 분석에 시간을 많이 쓰고 싶어 하지 않았으며, 모호한 감정을 알맞은 말로 표현하는 데 도움을 원했고, 꾸준히 할 수 있도록 과정이 아주 간단하길 바랐습니다.',
-    ),
-    slide(
-      '04-findings.webp',
-      'Interview insights synthesised into three key findings that shaped the app, shown as three screens: Detected Emotions, Today’s Emotion (“You are feeling Sluggish”), and Daily reward ready.',
-      '인터뷰 인사이트를 앱 설계에 반영한 세 가지 핵심 발견으로 정리했습니다. 감지된 감정, 오늘의 감정(“You are feeling Sluggish”), 데일리 보상 준비 화면이 함께 보입니다.',
-    ),
-    slide(
-      '05-label-emotions.webp',
-      'Label Your Emotions. Emotion labelling helps users put vague feelings into words. As-is heatmaps showed warning pop-ups drew attention away from the main action and users took longer than expected to add or remove labels. The to-be flow records the user’s mood by voice, then lets them press and hold an AI-suggested label to remove it.',
-      '감정 라벨링. 모호한 감정을 말로 표현하도록 돕습니다. 기존 화면의 히트맵에서는 경고 팝업이 주요 행동에서 시선을 빼앗았고, 라벨을 추가하거나 지우는 방법을 찾는 데 시간이 걸렸습니다. 개선안은 음성으로 기분을 기록하고, AI가 제안한 라벨을 길게 눌러 삭제할 수 있게 했습니다.',
-    ),
-    slide(
-      '06-scan-your-mood.webp',
-      'Scan Your Mood. When it’s hard to put feelings into words, users can draw them instead: tapping the camera icon scans an illustration, Feelie AI looks for emotional cues in the drawing, and Today’s Emotion shows a simple label and emoji at a glance.',
-      '스캔 유어 무드. 감정을 말로 표현하기 어려울 때는 그림으로 그릴 수 있습니다. 카메라 아이콘으로 그림을 스캔하면 Feelie AI가 그림 속 감정 단서를 찾고, 오늘의 감정 화면에서 간단한 라벨과 이모지로 보여줍니다.',
-    ),
-    slide(
-      '07-reward-system.webp',
-      'Reward System. After Feelie labels their emotions and asks for feedback, users tap a lucky draw to receive a comforting virtual dessert, such as a blueberry meringue, which is saved in My Gift.',
-      '보상 시스템. 감정 라벨링과 피드백 후 럭키 드로우를 누르면 블루베리 머랭 같은 위로의 가상 디저트를 받고, 모든 보상은 My Gift에 저장됩니다.',
-    ),
+  slides: [],
+  longform: [
+    {
+      kind: 'cover',
+      src: '/images/work/feelie/cover/home.webp',
+      width: 404,
+      height: 878,
+      bg: '#1a1838',
+      heading: 'Your pocket-sized listener.',
+      alt: { en: 'Feelie', ko: 'Feelie' },
+      screens: [
+        {
+          src: '/images/work/feelie/cover/home.webp',
+          alt: {
+            en: 'Feelie home screen: Filly, the purple character, with “Tap Filly and tell me how you feel today”, a text field and a camera button.',
+            ko: 'Feelie 홈 화면: 보라색 캐릭터 필리와 “필리를 눌러 오늘의 마음을 들려주세요”, 글 입력창과 카메라 버튼.',
+          },
+        },
+        {
+          src: '/images/work/feelie/cover/gift.webp',
+          alt: {
+            en: 'Reward screen: “Congrats! You got a gift!” with a blueberry meringue cookie, “Have a sweet day, like a blueberry meringue”, “Mission complete” and a “Save reward” button.',
+            ko: '보상 화면: “축하해요! 선물을 받았어요!”와 블루베리 머랭쿠키, “블루베리 머랭쿠키처럼 오늘도 달콤한 하루 보내요.”, 미션 완료, 리워드 저장하기 버튼.',
+          },
+        },
+      ],
+    },
+    {
+      kind: 'image',
+      src: '/images/work/feelie/scroll/00a-overview.webp',
+      width: 1920,
+      height: 1055,
+      bg: '#e7e7f0',
+      alt: {
+        en: 'Overview — Your Pocket-Sized Listener, Feelie: an AI emotion-diary app that helps users put their feelings into words and, through daily rewards, keep recording and reflecting. Shown with the Feelie app icon beside a clock on a phone home screen, a lemon tart and a blueberry meringue.',
+        ko: '개요 — Your Pocket-Sized Listener, Feelie: 사용자가 자신의 감정을 언어로 표현할 수 있도록 돕고, 매일 제공되는 리워드를 통해 꾸준한 감정 기록과 자기 성찰을 유도하는 AI 감정 일기 앱입니다. 휴대폰 홈 화면의 시계 옆 Feelie 앱 아이콘, 레몬 타르트와 블루베리 머랭이 함께 보입니다.',
+      },
+    },
+    {
+      kind: 'image',
+      src: '/images/work/feelie/scroll/00b-key-findings.webp',
+      width: 1920,
+      height: 1045,
+      bg: '#e7e7f0',
+      alt: {
+        en: 'Key finding research: Gen Z stress is rising, yet people drop out of mental health apps. Stress and social anxiety by generation — Gen Z 61%, Millennials 53%, Gen X 40%, Boomers+ 28% (SocialSphere, Inc.). Mental health app retention since first use — day 1 100%, day 15 40%, day 30 3%, day 90 34%, 6 months 3.9%, 1 year 10% (Medium, “Why Digital Mental Health Can’t Keep Its Users”).',
+        ko: '핵심 리서치: GenZ의 스트레스 지수는 증가하고 있지만, 정신 건강 앱의 이탈율은 늘어나고 있습니다. 세대별 스트레스·사회 불안 — Gen Z 61%, 밀레니얼 53%, Gen X 40%, 베이비붐 이상 28%(SocialSphere, Inc.). 정신 건강 앱 첫 사용 이후 유지율 — 1일 100%, 15일 40%, 30일 3%, 90일 34%, 6개월 3.9%, 1년 10%(Medium, “Why Digital Mental Health Can’t Keep Its Users”).',
+      },
+    },
+    {
+      kind: 'image',
+      src: '/images/work/feelie/scroll/00c-user-research.webp',
+      width: 1920,
+      height: 1140,
+      bg: '#e7e7f0',
+      alt: {
+        en: 'User research: interviews with people who have used emotion-journaling apps, through a survey and in-depth interviews, to find problems with existing apps and the services they want. Quotes: “When I’m struggling, I’d like it to feel warm, like talking to a friend.” “I don’t want to spend a lot of time analysing my emotions.” “When a feeling is vague, I want to sum it up in the right word.” “I wish analysing my emotions were as quick and easy as possible.”',
+        ko: '유저 리서치: 감정 기록 앱을 경험한 유저들을 대상으로 설문조사와 심층 인터뷰를 진행해, 기존 감정 기록 앱의 문제점과 부가적인 서비스에 대한 니즈를 파악했습니다. “마음이 힘들 때, 친구와 대화하는 듯한 따뜻한 기분이 들었으면 좋겠어요” “감정을 분석하는데 시간을 많이 투자하고 싶지 않아요” “감정이 애매할 때, 그걸 딱 맞는 단어로 정리하고 싶어요.” “감정을 분석하는 과정이 최대한 쉽고 간단했으면 좋겠어요”',
+      },
+    },
+    {
+      kind: 'image',
+      src: '/images/work/feelie/scroll/01-ux-direction.webp',
+      width: 1920,
+      height: 888,
+      bg: '#181818',
+      alt: {
+        en: 'UX direction: three core directions that help users understand their emotions and keep recording — 01 emotion labelling, 02 drawing diary analysis and 03 a reward system — each with its key directions and expected effect.',
+        ko: 'UX 방향성: 사용자의 감정 이해와 지속적인 기록을 돕는 핵심 UX 방향성 3가지 — 01 감정 라벨링, 02 그림 일기 분석, 03 보상 시스템과 각각의 핵심 방향, 기대 효과.',
+      },
+    },
+    {
+      kind: 'image',
+      src: '/images/work/feelie/scroll/02-ux-direction-map.webp',
+      width: 1920,
+      height: 428,
+      bg: '#181818',
+      alt: {
+        en: 'Diagram: the user (emotion recording) reaches Feelie AI (emotional wellness) through understanding emotions (labelling), free expression (drawing diary) and a lasting habit (rewards).',
+        ko: '다이어그램: 사용자(감정 기록)가 감정 이해(라벨링), 자유로운 표현(그림 일기), 지속 가능한 습관(보상)을 거쳐 Feelie AI(감정 웰니스 경험)로 이어집니다.',
+      },
+    },
+    {
+      kind: 'image',
+      src: '/images/work/feelie/scroll/03-emotion-labelling.webp',
+      width: 1920,
+      height: 419,
+      bg: '#e7e7f0',
+      alt: {
+        en: 'Emotion labelling: turning vague feelings into clear words. The agent learns words from an emotion dictionary and replaces the emotions it detects in a voice recording with precise labels.',
+        ko: '감정 라벨링: 애매한 감정을 명확한 단어로 라벨링하여 분석해요. 에이전트가 감정사전의 단어를 학습해, 음성 내용에서 분석한 감정을 정확한 단어로 치환합니다.',
+      },
+    },
+    {
+      kind: 'image',
+      src: '/images/work/feelie/scroll/04-as-is-to-be.webp',
+      width: 1212,
+      height: 1232,
+      bg: '#e6e7f0',
+      scale: 0.9,
+      alt: {
+        en: 'As-is: heatmaps show that, with complex modals and many options, key actions such as recording and adjusting labels were hard to notice. Goal: simplify so users spot key actions quickly and adjust labels themselves. To-be: from recording to adjusting labels, simpler and more intuitive — 1 start screen, 2 record and analyse by voice, 3 choose and save labels.',
+        ko: 'AS-IS: 히트맵에서 복잡한 감정 모듈과 다양한 옵션 때문에 기록·라벨 조정 같은 핵심 행동이 눈에 잘 띄지 않았습니다. 개선 목표: 주요 행동을 빠르게 인지하고 감정 라벨을 직접 조정할 수 있도록 단순화. TO-BE: 감정 기록부터 라벨 조정까지 더 쉽고 직관적으로 — 1 시작 화면, 2 음성 녹음으로 감정 기록·분석, 3 감정 라벨 선택 및 저장.',
+      },
+    },
+    {
+      kind: 'image',
+      src: '/images/work/feelie/scroll/05-drawing-diary.webp',
+      width: 1920,
+      height: 1179,
+      bg: '#e7e7f0',
+      alt: {
+        en: 'Drawing diary: users draw how they feel and Feelie analyses today’s emotion from the drawing, shown with the drawing, analysis and resulting emotion-character screens.',
+        ko: '그림 일기: 그림으로 오늘의 감정을 표현하면 Feelie가 감정을 분석합니다. 그림 그리기, 분석, 감정 캐릭터 결과 화면이 함께 보입니다.',
+      },
+    },
+    {
+      kind: 'image',
+      src: '/images/work/feelie/scroll/06-dessert-rewards.webp',
+      width: 1920,
+      height: 1075,
+      bg: '#e7e7f0',
+      alt: {
+        en: 'Rewards: a random dessert as a gift for each emotion analysis — cards for a lemon tart, blueberry meringue, raspberry cream, mint chocolate cookie, matcha roll cake and chocolate sandwich, each saying “You got a gift!” with a comforting line.',
+        ko: '보상: 감정 분석에 대한 보상으로 랜덤 디저트를 선물해요. 레몬 타르트, 블루베리 머랭, 라즈베리 크림, 민트 초코 쿠키, 말차 롤케이크, 초코 샌드 카드에 “선물을 받았어요!”와 위로의 한마디가 담겨 있습니다.',
+      },
+    },
+    {
+      kind: 'reward',
+      src: '/images/work/feelie/scroll/07-reward-system.webp',
+      width: 960,
+      height: 1080,
+      bg: '#ececf3',
+      alt: {
+        en: 'Reward system: a random dessert as a reward for emotion labelling and check-ins, offering desserts that comfort how you feel.',
+        ko: '보상 시스템: 감정라벨링 분석과 출석에 대한 보상으로, 감정을 위로하는 디저트를 제공합니다.',
+      },
+      frames: [
+        '/images/work/feelie/reward/01.webp',
+        '/images/work/feelie/reward/02.webp',
+        '/images/work/feelie/reward/03.webp',
+        '/images/work/feelie/reward/04.webp',
+      ],
+      framesAlt: {
+        en: 'Looping reward flow on a phone: “A special reward is ready!” with a lucky-draw machine, a short loading bar, “You got a gift!” with a blueberry meringue cookie, then “Today’s dessert is saved.”',
+        ko: '휴대폰에서 반복되는 보상 흐름: “특별한 리워드를 준비했어요!” 럭키드로우 화면, 로딩 바, 블루베리 머랭쿠키와 함께 “선물을 받았어요!”, 그리고 “오늘의 디저트를 저장했어요”.',
+      },
+    },
   ],
   next: { title: 'Proteams', href: '/work/proteams/' },
 };

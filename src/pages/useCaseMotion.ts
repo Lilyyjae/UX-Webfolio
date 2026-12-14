@@ -36,7 +36,7 @@ export function useCaseMotion() {
     const update = () => {
       frame = 0;
       const bar = barRef.current;
-      const slides = root.querySelector<HTMLElement>('.case__slides');
+      const slides = root.querySelector<HTMLElement>('.case__slides, .longform');
       if (!bar || !slides) return;
       const r = slides.getBoundingClientRect();
       const span = r.height - window.innerHeight * 0.5;
